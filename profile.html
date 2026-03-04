@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - ConnectAble</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .header { background: white; padding: 20px; border-radius: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .header h1 { color: #667eea; font-size: 28px; }
+        .back-btn { background: #667eea; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+        .back-btn:hover { background: #5568d3; }
+        .profile-card { background: white; border-radius: 15px; padding: 30px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .profile-header { text-align: center; margin-bottom: 30px; }
+        .profile-avatar { width: 120px; height: 120px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; color: white; font-size: 48px; }
+        .section-title { font-size: 20px; color: #333; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .info-item { background: #f9fafb; padding: 15px; border-radius: 10px; }
+        .info-label { font-size: 12px; color: #666; text-transform: uppercase; margin-bottom: 5px; }
+        .info-value { font-size: 16px; color: #333; font-weight: 600; }
+        .edit-btn, .save-btn, .cancel-btn { padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+        .edit-btn { background: #667eea; color: white; }
+        .edit-btn:hover { background: #5568d3; }
+        .save-btn { background: #10b981; color: white; }
+        .save-btn:hover { background: #059669; }
+        .cancel-btn { background: #6b7280; color: white; margin-left: 10px; }
+        .cancel-btn:hover { background: #4b5563; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: #333; font-weight: 600; font-size: 14px; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: #667eea; }
+        .contact-card { background: #f9fafb; padding: 15px; border-radius: 10px; margin-bottom: 15px; border-left: 4px solid #667eea; }
+        .contact-card.primary { border-left-color: #10b981; }
+        .contact-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .contact-type { background: #10b981; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .contact-type.secondary { background: #667eea; }
+        .delete-contact-btn { background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+        .delete-contact-btn:hover { background: #dc2626; }
+        .add-contact-btn { background: #10b981; color: white; padding: 12px; border: none; border-radius: 8px; cursor: pointer; width: 100%; font-weight: 600; margin-top: 15px; }
+        .add-contact-btn:hover { background: #059669; }
+        .view-mode, .edit-mode { display: none; }
+        .view-mode.active, .edit-mode.active { display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-user-circle"></i> My Profile</h1>
+            <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+
+        <!-- Profile Info Card -->
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h2 id="profileName"></h2>
+                <p style="color: #666;" id="profileEmail"></p>
+            </div>
+
+            <div class="section-title">
+                <span><i class="fas fa-info-circle"></i> Personal Information</span>
+                <button class="edit-btn" onclick="toggleEditMode('personal')"><i class="fas fa-edit"></i> Edit</button>
+            </div>
+
+            <!-- View Mode -->
+            <div id="personalView" class="view-mode active">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Full Name</div>
+                        <div class="info-value" id="viewName"></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Email</div>
+                        <div class="info-value" id="viewEmail"></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Mobile Number</div>
+                        <div class="info-value" id="viewMobile"></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Registered On</div>
+                        <div class="info-value" id="viewRegistered"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Mode -->
+            <div id="personalEdit" class="edit-mode">
+                <form onsubmit="savePersonalInfo(event)">
+                    <div class="info-grid">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="editName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="editEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Mobile Number</label>
+                            <input type="tel" id="editMobile" pattern="[0-9]{10}" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> Save Changes</button>
+                    <button type="button" class="cancel-btn" onclick="toggleEditMode('personal')"><i class="fas fa-times"></i> Cancel</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Emergency Contacts Card -->
+        <div class="profile-card">
+            <div class="section-title">
+                <span><i class="fas fa-phone-alt"></i> Emergency Contacts</span>
+                <button class="edit-btn" onclick="toggleEditMode('contacts')"><i class="fas fa-edit"></i> Edit</button>
+            </div>
+
+            <!-- View Mode -->
+            <div id="contactsView" class="view-mode active">
+                <div id="contactsList"></div>
+            </div>
+
+            <!-- Edit Mode -->
+            <div id="contactsEdit" class="edit-mode">
+                <div id="editContactsList"></div>
+                <button class="add-contact-btn" onclick="addNewContact()"><i class="fas fa-plus"></i> Add Emergency Contact</button>
+                <div style="margin-top: 20px;">
+                    <button class="save-btn" onclick="saveContacts()"><i class="fas fa-save"></i> Save Contacts</button>
+                    <button class="cancel-btn" onclick="toggleEditMode('contacts')"><i class="fas fa-times"></i> Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = JSON.parse(localStorage.getItem('connectableCurrentUser'));
+        if (!currentUser) {
+            window.location.href = 'auth.html';
+        }
+
+        // Load profile data
+        function loadProfile() {
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('profileEmail').textContent = currentUser.email;
+            document.getElementById('viewName').textContent = currentUser.name;
+            document.getElementById('viewEmail').textContent = currentUser.email;
+            document.getElementById('viewMobile').textContent = currentUser.mobile;
+            document.getElementById('viewRegistered').textContent = new Date(currentUser.registeredAt).toLocaleDateString();
+            
+            loadContacts();
+        }
+
+        function loadContacts() {
+            const contactsList = document.getElementById('contactsList');
+            contactsList.innerHTML = '';
+            
+            currentUser.emergencyContacts.forEach((contact, index) => {
+                contactsList.innerHTML += `
+                    <div class="contact-card ${contact.type}">
+                        <div class="contact-header">
+                            <span class="contact-type ${contact.type}">${contact.type === 'primary' ? 'Primary' : 'Secondary'}</span>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">Name</div>
+                                <div class="info-value">${contact.name}</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">WhatsApp</div>
+                                <div class="info-value">${contact.whatsapp}</div>
+                            </div>
+                            ${contact.relation ? `<div class="info-item"><div class="info-label">Relationship</div><div class="info-value">${contact.relation}</div></div>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function toggleEditMode(section) {
+            if (section === 'personal') {
+                const viewMode = document.getElementById('personalView');
+                const editMode = document.getElementById('personalEdit');
+                
+                if (viewMode.classList.contains('active')) {
+                    document.getElementById('editName').value = currentUser.name;
+                    document.getElementById('editEmail').value = currentUser.email;
+                    document.getElementById('editMobile').value = currentUser.mobile;
+                    viewMode.classList.remove('active');
+                    editMode.classList.add('active');
+                } else {
+                    viewMode.classList.add('active');
+                    editMode.classList.remove('active');
+                }
+            } else if (section === 'contacts') {
+                const viewMode = document.getElementById('contactsView');
+                const editMode = document.getElementById('contactsEdit');
+                
+                if (viewMode.classList.contains('active')) {
+                    loadEditContacts();
+                    viewMode.classList.remove('active');
+                    editMode.classList.add('active');
+                } else {
+                    viewMode.classList.add('active');
+                    editMode.classList.remove('active');
+                }
+            }
+        }
+
+        function loadEditContacts() {
+            const editList = document.getElementById('editContactsList');
+            editList.innerHTML = '';
+            
+            currentUser.emergencyContacts.forEach((contact, index) => {
+                editList.innerHTML += `
+                    <div class="contact-card ${contact.type}" id="editContact${index}">
+                        <div class="contact-header">
+                            <span class="contact-type ${contact.type}">${contact.type === 'primary' ? 'Primary' : 'Secondary'}</span>
+                            ${contact.type !== 'primary' ? `<button class="delete-contact-btn" onclick="deleteContact(${index})"><i class="fas fa-trash"></i> Remove</button>` : ''}
+                        </div>
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" id="contactName${index}" value="${contact.name}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>WhatsApp Number</label>
+                            <input type="tel" id="contactWhatsapp${index}" value="${contact.whatsapp}" pattern="[0-9]{10}" required>
+                        </div>
+                        ${contact.type === 'primary' ? `
+                        <div class="form-group">
+                            <label>Relationship</label>
+                            <select id="contactRelation${index}">
+                                <option value="Mother" ${contact.relation === 'Mother' ? 'selected' : ''}>Mother</option>
+                                <option value="Father" ${contact.relation === 'Father' ? 'selected' : ''}>Father</option>
+                                <option value="Guardian" ${contact.relation === 'Guardian' ? 'selected' : ''}>Guardian</option>
+                                <option value="Spouse" ${contact.relation === 'Spouse' ? 'selected' : ''}>Spouse</option>
+                                <option value="Sibling" ${contact.relation === 'Sibling' ? 'selected' : ''}>Sibling</option>
+                                <option value="Friend" ${contact.relation === 'Friend' ? 'selected' : ''}>Friend</option>
+                                <option value="Caretaker" ${contact.relation === 'Caretaker' ? 'selected' : ''}>Caretaker</option>
+                            </select>
+                        </div>` : ''}
+                    </div>
+                `;
+            });
+        }
+
+        function addNewContact() {
+            const editList = document.getElementById('editContactsList');
+            const index = currentUser.emergencyContacts.length;
+            
+            const newContact = document.createElement('div');
+            newContact.className = 'contact-card secondary';
+            newContact.id = 'editContact' + index;
+            newContact.innerHTML = `
+                <div class="contact-header">
+                    <span class="contact-type secondary">New Secondary</span>
+                    <button class="delete-contact-btn" onclick="this.parentElement.parentElement.remove()"><i class="fas fa-trash"></i> Remove</button>
+                </div>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="contactName${index}" placeholder="Contact name" required>
+                </div>
+                <div class="form-group">
+                    <label>WhatsApp Number</label>
+                    <input type="tel" id="contactWhatsapp${index}" placeholder="10-digit number" pattern="[0-9]{10}" required>
+                </div>
+            `;
+            editList.appendChild(newContact);
+        }
+
+        function deleteContact(index) {
+            if (confirm('Remove this emergency contact?')) {
+                document.getElementById('editContact' + index).remove();
+            }
+        }
+
+        function savePersonalInfo(e) {
+            e.preventDefault();
+            
+            currentUser.name = document.getElementById('editName').value;
+            currentUser.email = document.getElementById('editEmail').value;
+            currentUser.mobile = document.getElementById('editMobile').value;
+            
+            updateUserData();
+            loadProfile();
+            toggleEditMode('personal');
+            alert('✅ Personal information updated successfully!');
+        }
+
+        function saveContacts() {
+            const contacts = [];
+            const editList = document.getElementById('editContactsList');
+            const contactCards = editList.querySelectorAll('.contact-card');
+            
+            contactCards.forEach((card, index) => {
+                const name = document.getElementById('contactName' + index)?.value;
+                const whatsapp = document.getElementById('contactWhatsapp' + index)?.value;
+                const relation = document.getElementById('contactRelation' + index)?.value;
+                
+                if (name && whatsapp) {
+                    contacts.push({
+                        name,
+                        whatsapp,
+                        relation: relation || undefined,
+                        type: card.classList.contains('primary') ? 'primary' : 'secondary'
+                    });
+                }
+            });
+            
+            if (contacts.length === 0 || !contacts.find(c => c.type === 'primary')) {
+                alert('⚠️ At least one primary contact is required!');
+                return;
+            }
+            
+            currentUser.emergencyContacts = contacts;
+            updateUserData();
+            loadProfile();
+            toggleEditMode('contacts');
+            alert('✅ Emergency contacts updated successfully!');
+        }
+
+        function updateUserData() {
+            localStorage.setItem('connectableCurrentUser', JSON.stringify(currentUser));
+            
+            const users = JSON.parse(localStorage.getItem('connectableUsers') || '[]');
+            const userIndex = users.findIndex(u => u.email === currentUser.email);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+                localStorage.setItem('connectableUsers', JSON.stringify(users));
+            }
+        }
+
+        loadProfile();
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "project": {
+    "name": "ConnectAble",
+    "version": "1.0.0",
+    "description": "India's next-generation accessibility platform for Deaf, Blind, and Hearing users",
+    "tagline": "One App. Two Worlds. Equal Communication."
+  },
+  "features": [
+    "Speech to Text",
+    "Text to Speech",
+    "Sign Language Recognition",
+    "Smart Emergency Vibration Alerts",
+    "SOS Emergency Button",
+    "AI Conversation Mode"
+  ],
+  "technologies": {
+    "frontend": [
+      "HTML5",
+      "CSS3",
+      "JavaScript (ES6+)",
+      "Font Awesome Icons"
+    ],
+    "design": [
+      "Responsive Design",
+      "Mobile-First Approach",
+      "Accessibility (WCAG 2.1)",
+      "Modern UI/UX"
+    ]
+  },
+  "colors": {
+    "primary": "#2563eb",
+    "secondary": "#7c3aed",
+    "accent": "#f59e0b",
+    "success": "#10b981",
+    "danger": "#ef4444"
+  },
+  "contact": {
+    "email": "info@connectable.in",
+    "phone": "+91-XXXXXXXXXX",
+    "address": "India"
+  },
+  "social": {
+    "facebook": "#",
+    "twitter": "#",
+    "instagram": "#",
+    "linkedin": "#"
+  },
+  "seo": {
+    "keywords": [
+      "accessibility",
+      "deaf communication",
+      "blind assistance",
+      "sign language",
+      "speech to text",
+      "text to speech",
+      "inclusive technology",
+      "assistive app",
+      "India accessibility"
+    ],
+    "author": "ConnectAble Team"
+  }
+}

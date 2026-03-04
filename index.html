@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ConnectAble - Breaking barriers between Deaf, Blind, and Hearing users">
+    <title>ConnectAble - One App. Two Worlds. Equal Communication.</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/handpose"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>ConnectAble</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#demo">Live Demo</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#ai-mode">AI Mode</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="profile.html" id="userProfile" style="color: #10b981; font-weight: 600;"></a></li>
+                <li><a href="#" id="logoutBtn" onclick="handleLogout()" style="color: #ef4444;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">Breaking Barriers. Building Bridges.</h2>
+                <p class="hero-subtitle">ConnectAble is India's next-generation accessibility platform designed to connect Deaf, Mute, Blind, and Hearing users in one seamless communication ecosystem.</p>
+                <p class="hero-tagline">Speak. Sign. Type. Feel. Communicate without limitations.</p>
+                <div class="hero-buttons">
+                    <a href="#demo" class="btn btn-primary">Try Live Demo</a>
+                    <a href="#about" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About ConnectAble</h2>
+            <p class="about-intro">ConnectAble is a powerful AI-driven accessibility app that acts as a two-way communication bridge between:</p>
+            
+            <div class="user-types">
+                <div class="user-card">
+                    <i class="fas fa-deaf"></i>
+                    <h3>Deaf / Mute users</h3>
+                </div>
+                <div class="user-card">
+                    <i class="fas fa-eye-slash"></i>
+                    <h3>Blind users</h3>
+                </div>
+                <div class="user-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Hearing users</h3>
+                </div>
+            </div>
+
+            <div class="conversion-grid">
+                <div class="conversion-item">
+                    <i class="fas fa-microphone"></i>
+                    <p>Speech → Text</p>
+                </div>
+                <div class="conversion-item">
+                    <i class="fas fa-hands"></i>
+                    <p>Sign → Text & Voice</p>
+                </div>
+                <div class="conversion-item">
+                    <i class="fas fa-keyboard"></i>
+                    <p>Text → Voice</p>
+                </div>
+                <div class="conversion-item">
+                    <i class="fas fa-volume-up"></i>
+                    <p>Sound → Smart Vibrations</p>
+                </div>
+            </div>
+
+            <p class="mission">Our mission is simple: <strong>Equal communication for everyone.</strong></p>
+        </div>
+    </section>
+
+    <!-- Live Demo Section -->
+    <section id="demo" class="demo-section">
+        <div class="container">
+            <h2 class="section-title">Try It Live!</h2>
+            <p class="demo-subtitle">Experience ConnectAble's core features right now</p>
+            
+            <div class="demo-grid">
+                <!-- Speech to Text Demo -->
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <i class="fas fa-microphone"></i>
+                        <h3>Speech to Text</h3>
+                    </div>
+                    <div class="demo-body">
+                        <button id="startSpeech" class="demo-btn">
+                            <i class="fas fa-microphone"></i> Start Speaking
+                        </button>
+                        <div id="speechOutput" class="output-box">
+                            <p class="placeholder">Click the button and speak... Your words will appear here in real-time</p>
+                        </div>
+                        <div id="speechStatus" class="status-indicator"></div>
+                    </div>
+                </div>
+
+                <!-- Text to Speech Demo -->
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <i class="fas fa-volume-up"></i>
+                        <h3>Text to Speech</h3>
+                    </div>
+                    <div class="demo-body">
+                        <textarea id="textInput" placeholder="Type your message here..." rows="4">Hello! Welcome to ConnectAble. This app helps everyone communicate easily.</textarea>
+                        <div class="voice-controls">
+                            <label for="voiceSpeed">Speed:</label>
+                            <input type="range" id="voiceSpeed" min="0.5" max="2" step="0.1" value="1">
+                            <span id="speedValue">1x</span>
+                        </div>
+                        <button id="speakText" class="demo-btn">
+                            <i class="fas fa-play"></i> Speak Text
+                        </button>
+                        <button id="stopSpeaking" class="demo-btn btn-secondary" style="display:none;">
+                            <i class="fas fa-stop"></i> Stop
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Emergency SOS Demo -->
+                <div class="demo-card emergency-card">
+                    <div class="demo-header">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>SOS Emergency</h3>
+                    </div>
+                    <div class="demo-body">
+                        <button id="sosButton" class="sos-btn">
+                            <i class="fas fa-exclamation-circle"></i>
+                            EMERGENCY SOS
+                        </button>
+                        <div id="sosOutput" class="output-box" style="display:none;"></div>
+                    </div>
+                </div>
+
+                <!-- Vibration Alert Demo -->
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <i class="fas fa-bell"></i>
+                        <h3>Smart Vibration Alert</h3>
+                    </div>
+                    <div class="demo-body">
+                        <p class="demo-description">Real-time sound detection with vibration alerts:</p>
+                        <button id="startSoundDetection" class="demo-btn">
+                            <i class="fas fa-microphone"></i> Start Sound Detection
+                        </button>
+                        <button id="stopSoundDetection" class="demo-btn btn-secondary" style="display:none;">
+                            <i class="fas fa-stop"></i> Stop Detection
+                        </button>
+                        <div id="soundStatus" class="status-indicator"></div>
+                        <div id="vibrationOutput" class="output-box" style="display:none;">
+                            <div class="vibration-alert">
+                                <div class="vibration-icon">📳</div>
+                                <p id="vibrationText"></p>
+                            </div>
+                        </div>
+                        <p style="margin-top: 1rem; color: #666; font-size: 0.9rem;">💡 Tip: Make loud sounds like clapping, shouting, or knocking to trigger alerts</p>
+                    </div>
+                </div>
+
+                <!-- Sign Language Detection Demo -->
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <i class="fas fa-hands"></i>
+                        <h3>Sign Language Detection</h3>
+                    </div>
+                    <div class="demo-body">
+                        <div class="camera-preview">
+                            <video id="signVideo" autoplay playsinline></video>
+                            <canvas id="signCanvas"></canvas>
+                            <div id="signOverlay" class="sign-overlay">
+                                <i class="fas fa-hand-paper"></i>
+                                <p>Camera Preview</p>
+                            </div>
+                        </div>
+                        <button id="startSignDetection" class="demo-btn">
+                            <i class="fas fa-video"></i> Start Camera
+                        </button>
+                        <button id="stopSignDetection" class="demo-btn btn-secondary" style="display:none;">
+                            <i class="fas fa-stop"></i> Stop Camera
+                        </button>
+                        <div id="signOutput" class="output-box">
+                            <p class="placeholder">Detected signs will appear here...</p>
+                        </div>
+                        <button id="speakSign" class="demo-btn" style="display:none;">
+                            <i class="fas fa-volume-up"></i> Speak Detected Text
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AI Voice Assistant -->
+                <div class="demo-card ai-assistant-card">
+                    <div class="demo-header">
+                        <i class="fas fa-brain"></i>
+                        <h3>AI Voice Assistant</h3>
+                    </div>
+                    <div class="demo-body">
+                        <div class="ai-assistant-content">
+                            <div class="ai-icon-circle">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h4>Ask Me Anything</h4>
+                            <p class="ai-description">Get instant answers with voice & text support in any language</p>
+                            <button class="ai-launch-btn" onclick="window.open('https://www.google.com', '_blank')">
+                                <i class="fas fa-rocket"></i>
+                                Launch AI Assistant
+                            </button>
+                            <div class="ai-features-list">
+                                <span><i class="fas fa-microphone"></i> Voice Search</span>
+                                <span><i class="fas fa-language"></i> Multi-Language</span>
+                                <span><i class="fas fa-bolt"></i> Instant Answers</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Core Features</h2>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-microphone-alt"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>1. Speech to Text (For Deaf Users)</h3>
+                    <p>When someone speaks, ConnectAble instantly converts voice into real-time readable text.</p>
+                    <div class="example">
+                        <strong>Example:</strong> A doctor speaks to a deaf patient → The patient reads everything live on screen.
+                    </div>
+                    <ul class="feature-list">
+                        <li>✔ Real-time accuracy</li>
+                        <li>✔ Multi-language support</li>
+                        <li>✔ Works in noisy environments</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-volume-up"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>2. Text to Speech (For Blind Users)</h3>
+                    <p>Type your message and let the app speak it clearly.</p>
+                    <div class="example">
+                        <strong>Example:</strong> A blind user types a message → The shopkeeper hears it instantly.
+                    </div>
+                    <ul class="feature-list">
+                        <li>✔ Natural human-like voice</li>
+                        <li>✔ Adjustable speed & tone</li>
+                        <li>✔ Supports regional languages</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="feature-card" onclick="window.location.href='Sign-Language-Translator-master/index.html'" style="cursor: pointer;">
+                <div class="feature-icon">
+                    <i class="fas fa-hands"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>3. Sign Language to Text & Voice</h3>
+                    <p>Using AI-powered camera recognition, the app detects hand gestures and converts them into:</p>
+                    <div class="conversion-types">
+                        <span>🔤 Readable Text</span>
+                        <span>🔊 Clear Voice Output</span>
+                    </div>
+                    <ul class="feature-list">
+                        <li>✔ Real-time sign detection</li>
+                        <li>✔ Supports Indian & International sign language</li>
+                        <li>✔ Offline mode (coming soon)</li>
+                    </ul>
+                    <button class="demo-btn" style="margin-top: 1rem;" onclick="event.stopPropagation(); window.location.href='Sign-Language-Translator-master/index.html';">
+                        <i class="fas fa-external-link-alt"></i> Open Sign Language Translator
+                    </button>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>4. Smart Emergency Vibration Alerts</h3>
+                    <p>Designed especially for deaf-blind users.</p>
+                    <p>If the app detects:</p>
+                    <div class="alert-types">
+                        <span>🔥 Fire alarm</span>
+                        <span>🚗 Vehicle horn</span>
+                        <span>🚑 Siren</span>
+                        <span>😢 Crying sound</span>
+                    </div>
+                    <p class="highlight">It generates unique vibration patterns to alert the user instantly.</p>
+                    <p class="safety-text">Safety is priority.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>5. SOS Emergency Button</h3>
+                    <p>One tap emergency feature:</p>
+                    <ul class="feature-list">
+                        <li>📍 Sends live location</li>
+                        <li>📩 Sends pre-written emergency message</li>
+                        <li>📞 Calls emergency contact</li>
+                    </ul>
+                    <p class="highlight">Fast. Reliable. Life-saving.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Voice Assistant Section -->
+    <section id="ai-mode" class="ai-mode">
+        <div class="container">
+            <h2 class="section-title">AI Voice Assistant</h2>
+            <p class="ai-subtitle">Like Alexa, But Accessible for Everyone</p>
+            <p class="ai-description">Voice assistant that understands and responds to all users.</p>
+            
+            <div class="assistant-features-grid">
+                <div class="assistant-feature">
+                    <i class="fas fa-eye-slash"></i>
+                    <h3>For Blind Users</h3>
+                    <p>Speak your question, hear the answer</p>
+                </div>
+                <div class="assistant-feature">
+                    <i class="fas fa-deaf"></i>
+                    <h3>For Deaf Users</h3>
+                    <p>Type your question, read the answer</p>
+                </div>
+                <div class="assistant-feature">
+                    <i class="fas fa-universal-access"></i>
+                    <h3>For All Users</h3>
+                    <p>Voice + Text responses for everyone</p>
+                </div>
+            </div>
+
+            <div class="ai-benefits">
+                <p class="benefit-text">Ask about weather, time, news, jokes, facts, and more!</p>
+                <p class="benefit-highlight">Accessible AI for everyone.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Design Section -->
+    <section id="design" class="design">
+        <div class="container">
+            <h2 class="section-title">User-Friendly & Accessible Design</h2>
+            <p class="design-intro">Designed with accessibility as the foundation.</p>
+            
+            <div class="design-features">
+                <div class="design-item">✔ Large readable fonts</div>
+                <div class="design-item">✔ High contrast mode</div>
+                <div class="design-item">✔ Dark mode support</div>
+                <div class="design-item">✔ Simple navigation</div>
+                <div class="design-item">✔ Voice-assisted controls</div>
+            </div>
+
+            <div class="app-screens">
+                <div class="screen-demo">
+                    <h3>Home Screen Options:</h3>
+                    <div class="home-options">
+                        <button class="app-btn">🎤 Speak</button>
+                        <button class="app-btn">✋ Sign</button>
+                        <button class="app-btn">⌨ Type</button>
+                        <button class="app-btn emergency">🚨 Emergency</button>
+                    </div>
+                </div>
+
+                <div class="screen-demo">
+                    <h3>Communication Screen:</h3>
+                    <div class="comm-screen">
+                        <div class="screen-left">
+                            <p>Left: Camera for sign detection</p>
+                        </div>
+                        <div class="screen-right">
+                            <p>Right: Live text + voice output</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="design-tagline">Clean. Simple. Inclusive.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required aria-required="true"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ConnectAble</h3>
+                    <p>Breaking barriers. Building bridges.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ConnectAble. All rights reserved. | One App. Two Worlds. Equal Communication.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+</body>
+</html>

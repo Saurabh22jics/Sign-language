@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectAble - Login / Signup</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .auth-container { background: white; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); width: 90%; max-width: 450px; padding: 40px; }
+        .logo { text-align: center; margin-bottom: 30px; }
+        .logo h1 { color: #667eea; font-size: 32px; }
+        .logo p { color: #666; font-size: 14px; margin-top: 5px; }
+        .form-container { display: none; }
+        .form-container.active { display: block; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: #333; font-weight: 600; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 16px; transition: 0.3s; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: #667eea; }
+        .btn { width: 100%; padding: 14px; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3); }
+        .toggle-form { text-align: center; margin-top: 20px; color: #666; }
+        .toggle-form a { color: #667eea; text-decoration: none; font-weight: 600; }
+        .toggle-form a:hover { text-decoration: underline; }
+        .emergency-info { background: #fef3c7; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #f59e0b; }
+        .emergency-info h4 { color: #92400e; margin-bottom: 8px; }
+        .emergency-info p { color: #78350f; font-size: 14px; }
+        .contact-list { margin-top: 15px; }
+        .contact-item { background: #f3f4f6; padding: 10px; border-radius: 6px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .contact-item button { background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+        .add-contact-btn { background: #10b981; color: white; padding: 10px; border: none; border-radius: 6px; cursor: pointer; width: 100%; margin-top: 10px; }
+        .step-indicator { display: flex; justify-content: center; margin-bottom: 30px; }
+        .step { width: 40px; height: 40px; border-radius: 50%; background: #e5e7eb; display: flex; align-items: center; justify-content: center; margin: 0 10px; font-weight: 600; color: #666; }
+        .step.active { background: #667eea; color: white; }
+        .step.completed { background: #10b981; color: white; }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="logo">
+            <h1>🌐 ConnectAble</h1>
+            <p>Breaking Barriers. Building Bridges.</p>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <div id="loginForm" class="form-container active">
+            <h2 style="text-align: center; margin-bottom: 25px; color: #333;">Welcome Back</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email or Mobile</label>
+                    <input type="text" id="loginIdentifier" placeholder="Enter email or mobile number" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            <div class="toggle-form">
+                Don't have an account? <a href="#" onclick="showSignup()">Sign Up</a>
+            </div>
+        </div>
+
+        <!-- SIGNUP FORM - STEP 1 -->
+        <div id="signupForm" class="form-container">
+            <div class="step-indicator">
+                <div class="step active">1</div>
+                <div class="step">2</div>
+            </div>
+            <h2 style="text-align: center; margin-bottom: 25px; color: #333;">Create Account</h2>
+            <form onsubmit="handleSignupStep1(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="signupName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> Mobile Number</label>
+                    <input type="tel" id="signupMobile" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create password (min 6 characters)" minlength="6" required>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    Next: Emergency Contacts <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            <div class="toggle-form">
+                Already have an account? <a href="#" onclick="showLogin()">Login</a>
+            </div>
+        </div>
+
+        <!-- SIGNUP FORM - STEP 2: EMERGENCY CONTACTS -->
+        <div id="emergencyForm" class="form-container">
+            <div class="step-indicator">
+                <div class="step completed">1</div>
+                <div class="step active">2</div>
+            </div>
+            <h2 style="text-align: center; margin-bottom: 20px; color: #333;">Emergency Contacts</h2>
+            
+            <div class="emergency-info">
+                <h4>🚨 Why Emergency Contacts?</h4>
+                <p>When you press SOS, these contacts will receive your live location, emergency message, and automatic call.</p>
+            </div>
+
+            <form onsubmit="handleSignupComplete(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-user-shield"></i> Primary Contact Name</label>
+                    <input type="text" id="primaryName" placeholder="e.g., Mother, Father, Guardian" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fab fa-whatsapp"></i> Primary WhatsApp Number</label>
+                    <input type="tel" id="primaryWhatsapp" placeholder="10-digit WhatsApp number" pattern="[0-9]{10}" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-users"></i> Relationship</label>
+                    <select id="primaryRelation" required>
+                        <option value="">Select relationship</option>
+                        <option value="Mother">Mother</option>
+                        <option value="Father">Father</option>
+                        <option value="Guardian">Guardian</option>
+                        <option value="Spouse">Spouse</option>
+                        <option value="Sibling">Sibling</option>
+                        <option value="Friend">Friend</option>
+                        <option value="Caretaker">Caretaker</option>
+                    </select>
+                </div>
+
+                <div id="secondaryContacts"></div>
+
+                <button type="button" class="add-contact-btn" onclick="addSecondaryContact()">
+                    <i class="fas fa-plus"></i> Add Secondary Contact (Optional)
+                </button>
+
+                <button type="submit" class="btn btn-primary" style="margin-top: 20px;">
+                    <i class="fas fa-check"></i> Complete Registration
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let secondaryContactCount = 0;
+        let signupData = {};
+
+        function showLogin() {
+            document.getElementById('loginForm').classList.add('active');
+            document.getElementById('signupForm').classList.remove('active');
+            document.getElementById('emergencyForm').classList.remove('active');
+        }
+
+        function showSignup() {
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('signupForm').classList.add('active');
+            document.getElementById('emergencyForm').classList.remove('active');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const identifier = document.getElementById('loginIdentifier').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const users = JSON.parse(localStorage.getItem('connectableUsers') || '[]');
+            const user = users.find(u => (u.email === identifier || u.mobile === identifier) && u.password === password);
+
+            if (user) {
+                localStorage.setItem('connectableCurrentUser', JSON.stringify(user));
+                alert('✅ Login successful! Welcome back, ' + user.name);
+                window.location.href = 'index.html';
+            } else {
+                alert('❌ Invalid credentials. Please try again or sign up.');
+            }
+        }
+
+        function handleSignupStep1(e) {
+            e.preventDefault();
+            signupData = {
+                name: document.getElementById('signupName').value,
+                email: document.getElementById('signupEmail').value,
+                mobile: document.getElementById('signupMobile').value,
+                password: document.getElementById('signupPassword').value
+            };
+
+            const users = JSON.parse(localStorage.getItem('connectableUsers') || '[]');
+            if (users.find(u => u.email === signupData.email || u.mobile === signupData.mobile)) {
+                alert('❌ Email or mobile already registered. Please login.');
+                return;
+            }
+
+            document.getElementById('signupForm').classList.remove('active');
+            document.getElementById('emergencyForm').classList.add('active');
+        }
+
+        function addSecondaryContact() {
+            if (secondaryContactCount >= 4) {
+                alert('Maximum 5 emergency contacts allowed (1 primary + 4 secondary)');
+                return;
+            }
+            secondaryContactCount++;
+            const container = document.getElementById('secondaryContacts');
+            const contactDiv = document.createElement('div');
+            contactDiv.id = 'secondary' + secondaryContactCount;
+            contactDiv.innerHTML = `
+                <hr style="margin: 20px 0;">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Secondary Contact ${secondaryContactCount} Name</label>
+                    <input type="text" id="secName${secondaryContactCount}" placeholder="Contact name">
+                </div>
+                <div class="form-group">
+                    <label><i class="fab fa-whatsapp"></i> WhatsApp Number</label>
+                    <input type="tel" id="secWhatsapp${secondaryContactCount}" placeholder="10-digit number" pattern="[0-9]{10}">
+                </div>
+                <button type="button" onclick="removeSecondaryContact(${secondaryContactCount})" style="background: #ef4444; color: white; padding: 8px 15px; border: none; border-radius: 6px; cursor: pointer; width: 100%;">
+                    <i class="fas fa-trash"></i> Remove
+                </button>
+            `;
+            container.appendChild(contactDiv);
+        }
+
+        function removeSecondaryContact(id) {
+            document.getElementById('secondary' + id).remove();
+            secondaryContactCount--;
+        }
+
+        function handleSignupComplete(e) {
+            e.preventDefault();
+
+            const emergencyContacts = [{
+                name: document.getElementById('primaryName').value,
+                whatsapp: document.getElementById('primaryWhatsapp').value,
+                relation: document.getElementById('primaryRelation').value,
+                type: 'primary'
+            }];
+
+            for (let i = 1; i <= secondaryContactCount; i++) {
+                const name = document.getElementById('secName' + i)?.value;
+                const whatsapp = document.getElementById('secWhatsapp' + i)?.value;
+                if (name && whatsapp) {
+                    emergencyContacts.push({ name, whatsapp, type: 'secondary' });
+                }
+            }
+
+            const userData = { ...signupData, emergencyContacts, registeredAt: new Date().toISOString() };
+            const users = JSON.parse(localStorage.getItem('connectableUsers') || '[]');
+            users.push(userData);
+            localStorage.setItem('connectableUsers', JSON.stringify(users));
+            localStorage.setItem('connectableCurrentUser', JSON.stringify(userData));
+
+            alert('🎉 Registration successful! Welcome to ConnectAble, ' + userData.name + '!\n\n✅ Emergency contacts saved:\n' + emergencyContacts.map(c => `${c.name} (${c.whatsapp})`).join('\n'));
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
